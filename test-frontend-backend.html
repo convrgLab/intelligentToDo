@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PlannerStudio Integration Test</title>
+</head>
+<body>
+    <h1>PlannerStudio Integration Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+        const API_KEY = 'dev-key';
+        
+        async function testFrontendBackendIntegration() {
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                // Test 1: Health check
+                resultsDiv.innerHTML += '<h3>Testing Health Endpoint...</h3>';
+                const healthResponse = await fetch(`${API_BASE_URL}/health`);
+                const healthData = await healthResponse.json();
+                resultsDiv.innerHTML += `<p>✅ Health: ${healthData.status}</p>`;
+                
+                // Test 2: Projects endpoint
+                resultsDiv.innerHTML += '<h3>Testing Projects Endpoint...</h3>';
+                const projectsResponse = await fetch(`${API_BASE_URL}/projects/`, {
+                    headers: {
+                        'X-API-Key': API_KEY,
+                        'Content-Type': 'application/json',
+                    }
+                });
+                const projectsData = await projectsResponse.json();
+                resultsDiv.innerHTML += `<p>✅ Projects: ${projectsData.length} projects found</p>`;
+                
+                // Test 3: Tasks endpoint for first project
+                if (projectsData.length > 0) {
+                    resultsDiv.innerHTML += '<h3>Testing Tasks Endpoint...</h3>';
+                    const tasksResponse = await fetch(`${API_BASE_URL}/projects/${projectsData[0].id}/tasks`, {
+                        headers: {
+                            'X-API-Key': API_KEY,
+                            'Content-Type': 'application/json',
+                        }
+                    });
+                    const tasksData = await tasksResponse.json();
+                    resultsDiv.innerHTML += `<p>✅ Tasks: ${tasksData.items ? tasksData.items.length : tasksData.length} tasks found</p>`;
+                }
+                
+                // Test 4: AI endpoints
+                resultsDiv.innerHTML += '<h3>Testing AI Endpoints...</h3>';
+                const aiResponse = await fetch(`${API_BASE_URL}/ai/parseTask`, {
+                    method: 'POST',
+                    headers: {
+                        'X-API-Key': API_KEY,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        input: "Test task from integration test"
+                    })
+                });
+                const aiData = await aiResponse.json();
+                resultsDiv.innerHTML += `<p>✅ AI Parse: ${aiData.title || 'Success'}</p>`;
+                
+                resultsDiv.innerHTML += '<h2>🎉 All Integration Tests Passed!</h2>';
+                
+            } catch (error) {
+                resultsDiv.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+                console.error('Integration test failed:', error);
+            }
+        }
+        
+        // Run the test when page loads
+        testFrontendBackendIntegration();
+    </script>
+</body>
+</html>

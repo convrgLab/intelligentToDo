@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Intelligent Todo Design System - Modern SaaS Aesthetic */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 220 15% 99%;
+    --foreground: 215 25% 15%;
+
+    /* Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --glass: 220 15% 99% / 0.8;
+
+    /* Interactive Elements */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Brand Primary - Professional Blue */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 50%;
+    --primary-muted: 214 84% 56% / 0.1;
+
+    /* Secondary - Complementary Teal */
+    --secondary: 174 83% 96%;
+    --secondary-foreground: 174 84% 20%;
+    --secondary-hover: 174 83% 92%;
+
+    /* Muted Elements */
+    --muted: 218 27% 97%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Warm Orange */
+    --accent: 25 95% 95%;
+    --accent-foreground: 25 95% 25%;
+    --accent-bright: 25 95% 53%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 142 76% 36% / 0.1;
+
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 45 93% 47% / 0.1;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-muted: 0 84% 60% / 0.1;
+
+    /* Semantic UI Elements */
+    --border: 214 20% 92%;
+    --input: 214 20% 96%;
+    --ring: 214 84% 56%;
+
+    /* Priority Colors */
+    --priority-low: 142 76% 36%;
+    --priority-medium: 45 93% 47%;
+    --priority-high: 25 95% 53%;
+    --priority-urgent: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214 84% 56%), hsl(174 84% 40%));
+    --gradient-secondary: linear-gradient(135deg, hsl(174 83% 96%), hsl(214 84% 96%));
+    --gradient-accent: linear-gradient(135deg, hsl(25 95% 95%), hsl(45 93% 95%));
+    --gradient-glass: linear-gradient(135deg, hsla(220 15% 99% / 0.8), hsla(220 15% 99% / 0.4));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsla(215 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsla(215 25% 15% / 0.1), 0 2px 4px -1px hsla(215 25% 15% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsla(215 25% 15% / 0.1), 0 4px 6px -2px hsla(215 25% 15% / 0.05);
+    --shadow-glow: 0 0 0 1px hsla(214 84% 56% / 0.1), 0 4px 16px hsla(214 84% 56% / 0.12);
+
+    /* Spacing & Layout */
+    --radius: 0.75rem;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar Variables */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Core Brand Colors */
+    --background: 215 28% 6%;
+    --foreground: 214 20% 95%;
+
+    /* Surface Colors */
+    --card: 215 25% 8%;
+    --card-foreground: 214 20% 95%;
+    --glass: 215 28% 6% / 0.8;
+
+    /* Interactive Elements */
+    --popover: 215 25% 8%;
+    --popover-foreground: 214 20% 95%;
+
+    /* Brand Primary - Professional Blue */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 60%;
+    --primary-muted: 214 84% 56% / 0.15;
+
+    /* Secondary - Complementary Teal */
+    --secondary: 174 84% 12%;
+    --secondary-foreground: 174 83% 85%;
+    --secondary-hover: 174 84% 15%;
+
+    /* Muted Elements */
+    --muted: 215 20% 12%;
+    --muted-foreground: 215 16% 65%;
+
+    /* Accent - Warm Orange */
+    --accent: 25 95% 12%;
+    --accent-foreground: 25 95% 85%;
+    --accent-bright: 25 95% 53%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 142 76% 36% / 0.15;
+
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 45 93% 47% / 0.15;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-muted: 0 84% 60% / 0.15;
+
+    /* Semantic UI Elements */
+    --border: 215 20% 18%;
+    --input: 215 20% 12%;
+    --ring: 214 84% 56%;
+
+    /* Priority Colors remain the same */
+    --priority-low: 142 76% 36%;
+    --priority-medium: 45 93% 47%;
+    --priority-high: 25 95% 53%;
+    --priority-urgent: 0 84% 60%;
+
+    /* Dark Mode Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214 84% 56%), hsl(174 84% 40%));
+    --gradient-secondary: linear-gradient(135deg, hsl(174 84% 12%), hsl(214 84% 12%));
+    --gradient-accent: linear-gradient(135deg, hsl(25 95% 12%), hsl(45 93% 12%));
+    --gradient-glass: linear-gradient(135deg, hsla(215 28% 6% / 0.8), hsla(215 28% 6% / 0.4));
+
+    /* Dark Mode Shadows */
+    --shadow-sm: 0 1px 2px hsla(215 28% 0% / 0.5);
+    --shadow-md: 0 4px 6px -1px hsla(215 28% 0% / 0.3), 0 2px 4px -1px hsla(215 28% 0% / 0.2);
+    --shadow-lg: 0 10px 15px -3px hsla(215 28% 0% / 0.3), 0 4px 6px -2px hsla(215 28% 0% / 0.2);
+    --shadow-glow: 0 0 0 1px hsla(214 84% 56% / 0.2), 0 4px 16px hsla(214 84% 56% / 0.2);
+
+    /* Dark Sidebar Variables */
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
